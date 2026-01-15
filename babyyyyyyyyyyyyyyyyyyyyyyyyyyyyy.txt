@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Babymadam ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #ff5f8f, #ff9a9e);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  .screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4f81;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .card {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .fade {
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .love-list {
+    margin-top: 20px;
+    font-size: 1.1em;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎁 Reveal Screen -->
+<div class="screen" id="revealScreen">
+  <h1>Hey babymadam 😌💗</h1>
+  <p>
+    I made something small for us…<br>
+    Don’t judge, just tap 😏
+  </p>
+  <button onclick="reveal()">Tap to Reveal 💖</button>
+</div>
+
+<!-- ❤️ Main Content -->
+<div class="screen hidden" id="mainContent">
+  <h1 class="fade">Happy 1 Year & 5 Months ❤️</h1>
+
+  <div class="card fade">
+    <p id="daysText"></p>
+    <p>
+      We made it this far and somehow still tolerate each other 😌<br>
+      And honestly? I wouldn’t trade *us* for anything.
+    </p>
+  </div>
+
+  <div class="card fade">
+    <p>Just in case you forget…</p>
+    <div class="love-list">
+      I love you ❤️<br>
+      Te amo 🇪🇸<br>
+      Je t’aime 🇫🇷<br>
+      Ich liebe dich 🇩🇪<br>
+      Ti amo 🇮🇹<br>
+      愛してる 🇯🇵<br>
+      사랑해 🇰🇷<br>
+      मैं तुमसे प्यार करता हूँ 🇮🇳
+    </div>
+  </div>
+
+  <p class="fade" style="margin-top:30px;">
+    Forever your person 💗
+  </p>
+</div>
+
+<!-- 🎵 Soft Instrumental Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_7d8d9a46cc.mp3?filename=gentle-piano-ambient-113985.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function reveal() {
+    document.getElementById("revealScreen").classList.add("hidden");
+    document.getElementById("mainContent").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+    calculateDays();
+    startHearts();
+  }
+
+  function calculateDays() {
+    const startDate = new Date("2024-08-16");
+    const today = new Date();
+    const diffTime = today - startDate;
+    const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById("daysText").innerHTML =
+      `It’s been <strong>${days} days</strong> since 16 August 2024…<br>
+       and somehow I love you more every day 💞`;
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
